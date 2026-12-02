@@ -1,0 +1,10 @@
+# never commit credentials, state, or real audit output
+.env
+*.pem
+*.tfstate
+*.tfstate.*
+.terraform/
+out/
+reports/
+__pycache__/
+*.pyc
