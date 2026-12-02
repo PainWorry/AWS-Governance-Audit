@@ -6,13 +6,13 @@ One read-only pipeline, two audit lanes.
 flowchart TB
   A(["Auditor<br/>read-only session"]) --> B["AWS STS<br/>AssumeRole read-only audit role<br/>one role per account"]
   B --> C{{"Loop<br/>accounts x regions"}}
-  subgraph SECL["Security lane (planned)"]
+  subgraph SECL["Security lane"]
     direction TB
     S1["IAM<br/>users, keys, MFA<br/>policies, root activity"]
     S2["Exposure<br/>Access Analyzer, S3 public<br/>Security Groups, KMS"]
     S3["Logging<br/>CloudTrail on<br/>log validation"]
   end
-  subgraph COSTL["Cost lane (in progress)"]
+  subgraph COSTL["Cost lane"]
     direction TB
     K1["Idle and orphaned<br/>stopped EC2, unattached EBS<br/>idle Elastic IPs"]
     K2["Storage<br/>S3 without lifecycle<br/>old snapshots"]

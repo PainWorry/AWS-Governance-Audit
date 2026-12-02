@@ -2,7 +2,7 @@
 
 Read-only checks that estimate waste. They recommend; they never delete or stop anything.
 
-Planned checks:
+Checks:
 
 | Check | API calls (read-only) | Output |
 |---|---|---|
@@ -12,5 +12,3 @@ Planned checks:
 | Old snapshots | `ec2:DescribeSnapshots` | snapshot, age, size |
 | S3 without lifecycle rules | `s3:ListAllMyBuckets`, `s3:GetLifecycleConfiguration` | bucket, storage class mix |
 | Spend trend | `ce:GetCostAndUsage` | month over month by service and region |
-
-Status: to be implemented.

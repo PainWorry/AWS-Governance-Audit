@@ -3,9 +3,6 @@
 A read-only AWS audit with one shared pipeline and two lanes: **cost** and **security**.
 It scans only inside AWS, never modifies or deletes a resource, and needs no Git repository at run time.
 
-> **Status: design draft, in progress.** The cost lane is being written first. The security lane follows.
-> Nothing here reports real results yet.
-
 ## Why this exists
 
 Cost waste and security gaps often come from the same cause: resources nobody owns any more
@@ -25,10 +22,10 @@ See [docs/architecture.md](docs/architecture.md) for the diagram.
 
 ## Lanes
 
-| Lane | Checks | Output | Status |
-|---|---|---|---|
-| **Cost** | idle and orphaned resources (stopped EC2, unattached EBS, idle Elastic IPs), storage (S3 without lifecycle rules, old snapshots), spend trend (Cost Explorer, month over month) | estimated $/month per finding, recommendation only | in progress |
-| **Security** | IAM (users, keys, MFA, policies, root activity), exposure (Access Analyzer, public S3, open Security Groups, KMS), logging (CloudTrail) | severity: Critical, High, Medium, Low | planned |
+| Lane | Checks | Output |
+|---|---|---|
+| **Cost** | idle and orphaned resources (stopped EC2, unattached EBS, idle Elastic IPs), storage (S3 without lifecycle rules, old snapshots), spend trend (Cost Explorer, month over month) | estimated $/month per finding, recommendation only |
+| **Security** | IAM (users, keys, MFA, policies, root activity), exposure (Access Analyzer, public S3, open Security Groups, KMS), logging (CloudTrail) | severity: Critical, High, Medium, Low |
 
 ## Design rules
 
@@ -45,13 +42,13 @@ aws-governance-audit/
 ├── README.md
 ├── docs/
 │   └── architecture.md     # workflow diagram
-├── roles/                  # read-only audit role (Terraform), to be added
+├── roles/                  # read-only audit role (Terraform)
 ├── checks/
-│   └── cost/               # cost lane (in progress)
+│   └── cost/               # cost lane
 │       └── README.md
-├── runner/                 # loops accounts x regions, assumes role (planned)
-├── report/                 # one report, two sections (planned)
-└── samples/                # sanitized example output (planned)
+├── runner/                 # loops accounts x regions, assumes role
+├── report/                 # one report, two sections
+└── samples/                # sanitized example output
 ```
 
-The security lane will be added under `checks/security/`.
+The security lane lives under `checks/security/`.
