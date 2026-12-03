@@ -1,6 +1,9 @@
 # never commit credentials, state, or real audit output
 .env
+.env.*
 *.pem
+*.key
+.aws/
 *.tfstate
 *.tfstate.*
 .terraform/
@@ -8,3 +11,24 @@ out/
 reports/
 __pycache__/
 *.pyc
+
+# local Terraform inputs, plans and overrides (.terraform.lock.hcl IS committed)
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+*.tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Python build output, virtual environments, test caches
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/

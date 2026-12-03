@@ -38,7 +38,8 @@ flowchart TB
 |---|---|---|---|
 | Security | Critical | Root access key exists; S3 bucket public; SSH open to the internet | Fix immediately |
 | Security | High | IAM user without MFA; policy with `*:*`; CloudTrail off | Fix this week |
-| Security | Medium | Access key older than 90 days; unused role | Plan a fix |
+| Security | Medium | Access key older than 90 days or unused for 90 days | Plan a fix |
 | Cost | $ / month | Unattached EBS volume; idle Elastic IP; bucket without lifecycle rule | Review, then remove |
 
-Each report opens with counts per severity and total estimated $/month, then the findings, then the top 5 actions.
+Each report opens with counts per severity and total estimated $/month, then the top 5 actions, then the findings,
+then any checks or resources that could not be read (the scan is marked incomplete when there are any).

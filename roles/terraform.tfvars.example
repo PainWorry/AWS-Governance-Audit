@@ -1,0 +1,4 @@
+# Copy to terraform.tfvars (git-ignored) and fill in.
+# Prefer an SSO permission-set role or another role over an IAM user with access keys.
+auditor_principal_arn = "arn:aws:iam::<ACCOUNT_ID>:role/<AUDITOR_ROLE>"
+external_id           = ""
